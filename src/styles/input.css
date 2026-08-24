@@ -1,0 +1,686 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * نبض — Emerald Prestige design system.
+ * Visual layer only: no ids, data-attributes or scripts are touched.
+ */
+
+@layer base {
+  :root {
+    --pulse-brand: #0d7a5f;
+    --pulse-brand-deep: #064e3b;
+    --pulse-gold: #c9a84c;
+    --pulse-cream: #f5f0e0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-feature-settings: "ss01", "cv01";
+    letter-spacing: -0.005em;
+    background-image:
+      radial-gradient(60rem 32rem at 90% -10%, rgba(13, 122, 95, 0.08), transparent 70%),
+      radial-gradient(48rem 28rem at 5% 0%, rgba(201, 168, 76, 0.1), transparent 70%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(60rem 32rem at 90% -10%, rgba(13, 122, 95, 0.22), transparent 70%),
+      radial-gradient(48rem 28rem at 5% 0%, rgba(201, 168, 76, 0.12), transparent 70%);
+  }
+
+  :where(h1, h2, h3, h4) {
+    font-family: "Sora", "Tajawal", "Cairo", sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :where(button, a, input, select, textarea) {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.25s ease,
+      transform 0.2s ease;
+  }
+
+  :where(button, a):focus-visible,
+  :where(input, select, textarea):focus-visible {
+    outline: 2px solid var(--pulse-gold);
+    outline-offset: 2px;
+  }
+
+  :where(input, select, textarea) {
+    border-radius: 0.875rem;
+  }
+
+  /* Elevated surfaces: cards keep their markup, gain a hairline + soft depth. */
+  :where(.bg-white, .bg-light-card, .bg-light-surface) {
+    box-shadow: 0 1px 0 rgba(6, 78, 59, 0.04), 0 14px 34px -26px rgba(6, 78, 59, 0.35);
+  }
+
+  .dark :where(.bg-slate-900, .bg-slate-800, .bg-dark-card, .bg-dark-surface) {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 18px 40px -28px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Brand fills get a subtle prestige gradient instead of a flat green. */
+  :where(.bg-green-600, .bg-primary-600) {
+    background-image: linear-gradient(135deg, #0d7a5f 0%, #064e3b 100%);
+  }
+
+  :where(.bg-green-700, .bg-primary-700) {
+    background-image: linear-gradient(135deg, #0a6650 0%, #04251d 100%);
+  }
+
+  /* Tables read like a clinical record sheet. */
+  :where(thead th) {
+    font-family: "Sora", "Tajawal", "Cairo", sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  :where(tbody tr) {
+    transition: background-color 0.2s ease;
+  }
+
+  :where(tbody tr:hover) {
+    background-color: rgba(13, 122, 95, 0.05);
+  }
+
+  .dark :where(tbody tr:hover) {
+    background-color: rgba(201, 168, 76, 0.07);
+  }
+
+  /* Sidebar / header chrome: frosted glass. */
+  :where(aside#sidebar) {
+    backdrop-filter: blur(14px);
+    background-color: rgba(255, 255, 255, 0.86);
+  }
+
+  .dark :where(aside#sidebar) {
+    background-color: rgba(16, 26, 23, 0.86);
+  }
+
+  :where(header) {
+    backdrop-filter: saturate(1.2) blur(10px);
+  }
+
+  /* Gold hairline under the primary page title area. */
+  :where(main h1)::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 3px;
+    margin-top: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pulse-gold), rgba(201, 168, 76, 0));
+  }
+
+  ::selection {
+    background: rgba(201, 168, 76, 0.35);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(13, 122, 95, 0.35);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  /* Active navigation item earns a gold edge. */
+  :where(aside#sidebar) :where(a, button).bg-green-600 {
+    position: relative;
+    box-shadow: 0 12px 26px -16px rgba(6, 78, 59, 0.9);
+  }
+
+  :where(aside#sidebar) :where(a, button).bg-green-600::before {
+    content: "";
+    position: absolute;
+    inset-inline-end: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--pulse-gold);
+  }
+
+  /* Buttons lift slightly on hover for a tactile feel. */
+  :where(button, a).bg-green-600:hover,
+  :where(button, a).bg-green-700:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Pills and badges: softer, rounder, letter-spaced. */
+  :where(.rounded-full) {
+    letter-spacing: 0;
+  }
+
+  /* ===== 1) Balanced, readable typography ===== */
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    line-height: 1.75;
+    color: #16221e;
+  }
+
+  .dark body {
+    color: #f4f1e8;
+  }
+
+  /* Paragraph + supporting text: readable, not oversized. */
+  :where(p, li, label, td, span.text-sm, .text-sm, .text-xs) {
+    letter-spacing: 0;
+  }
+
+  :where(p) {
+    font-size: 1.03em;
+    line-height: 1.85;
+  }
+
+  .text-xs {
+    font-size: 0.78rem !important;
+    line-height: 1.65 !important;
+  }
+
+  .text-sm {
+    font-size: 0.9rem !important;
+    line-height: 1.7 !important;
+  }
+
+  .text-base {
+    font-size: 1rem !important;
+  }
+
+  .text-lg {
+    font-size: 1.12rem !important;
+  }
+
+  /* Muted greys darkened for readability. */
+  :where(.text-slate-400, .text-slate-500, .text-light-muted, .text-light-secondary) {
+    color: #4f5e56 !important;
+  }
+
+  :where(.text-slate-600, .text-slate-700) {
+    color: #2f3d37 !important;
+  }
+
+  .dark :where(.text-slate-400, .text-slate-500) {
+    color: #d3cdb8 !important;
+  }
+
+  .dark :where(.text-slate-300, .text-slate-600) {
+    color: #eae6d8 !important;
+  }
+
+  /* Headings: clear but not oversized. */
+  :where(h1) {
+    font-size: clamp(1.7rem, 1.25rem + 1.4vw, 2.45rem);
+    font-weight: 800;
+    line-height: 1.28;
+  }
+
+  :where(h2) {
+    font-size: clamp(1.4rem, 1.05rem + 0.95vw, 1.95rem);
+    font-weight: 800;
+    line-height: 1.32;
+  }
+
+  :where(h3) {
+    font-size: clamp(1.08rem, 0.95rem + 0.32vw, 1.28rem);
+    font-weight: 700;
+  }
+
+  :where(h4) {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  /* Utility-sized display headings scaled back. */
+  .text-5xl {
+    font-size: clamp(2.2rem, 1.65rem + 2vw, 3.25rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  .text-4xl {
+    font-size: clamp(1.85rem, 1.45rem + 1.5vw, 2.5rem) !important;
+  }
+
+  .text-3xl {
+    font-size: clamp(1.55rem, 1.25rem + 1vw, 2.05rem) !important;
+  }
+
+  .text-2xl {
+    font-size: 1.35rem !important;
+  }
+
+  .text-xl {
+    font-size: 1.12rem !important;
+  }
+
+  /* Navbar links: compact and balanced. */
+  nav a[href^="#"],
+  nav a[href^="./pages"] {
+    font-size: 0.95rem !important;
+    font-weight: 600;
+  }
+
+  /* Sidebar links: compact. */
+  aside#sidebar a,
+  aside#sidebar button {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  /* Table cells: clear and compact. */
+  :where(td, th) {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  :where(thead th) {
+    font-size: 0.88rem;
+    letter-spacing: 0.01em;
+  }
+
+  /* ===== 2) Motion, hover & a brighter light mode ===== */
+  @keyframes pulse-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pulse-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse-beat {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    35% {
+      transform: scale(1.14);
+    }
+    60% {
+      transform: scale(0.97);
+    }
+  }
+
+  @keyframes pulse-sheen {
+    from {
+      transform: translateX(-120%);
+    }
+    to {
+      transform: translateX(220%);
+    }
+  }
+
+  main,
+  :where(main) > * {
+    animation: pulse-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :where(main) > *:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  :where(main) > *:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  :where(main) > *:nth-child(4) {
+    animation-delay: 0.21s;
+  }
+
+  :where(aside#sidebar) {
+    animation: pulse-fade-in 0.5s ease both;
+  }
+
+  :where(table tbody tr) {
+    animation: pulse-fade-in 0.45s ease both;
+  }
+
+  /* Cards: smoother, more noticeable lift. */
+  :where(.rounded-2xl, .rounded-3xl, .rounded-xl) {
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease,
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  :where(.bg-white, .bg-light-card, .bg-light-surface):where(.rounded-2xl, .rounded-3xl):hover {
+    transform: translateY(-4px) scale(1.006);
+    border-color: rgba(13, 122, 95, 0.35);
+    box-shadow:
+      0 2px 0 rgba(6, 78, 59, 0.05),
+      0 26px 50px -26px rgba(6, 78, 59, 0.38);
+  }
+
+  .dark :where(.bg-slate-900, .bg-dark-card, .bg-slate-800):where(.rounded-2xl, .rounded-3xl):hover {
+    transform: translateY(-4px);
+    border-color: rgba(201, 168, 76, 0.35);
+  }
+
+  /* Icon tiles beat gently when their card is hovered. */
+  :where(.rounded-2xl, .rounded-3xl):hover :where(.text-green-600, .text-primary-600) > i,
+  :where(button, a):hover > span > i.fa-heart-pulse {
+    animation: pulse-beat 0.9s ease-in-out infinite;
+  }
+
+  /* Arrows slide in RTL direction on hover. */
+  :where(button, a):hover i.fa-arrow-left-long {
+    transform: translateX(-6px);
+  }
+
+  i {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Primary buttons: sheen sweep + stronger lift. */
+  :where(button, a).bg-green-600,
+  :where(button, a).bg-green-700 {
+    position: relative;
+    overflow: hidden;
+  }
+
+  :where(button, a).bg-green-600::after,
+  :where(button, a).bg-green-700::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    opacity: 0;
+  }
+
+  :where(button, a).bg-green-600:hover::after,
+  :where(button, a).bg-green-700:hover::after {
+    opacity: 1;
+    animation: pulse-sheen 0.75s ease;
+  }
+
+  :where(button, a).bg-green-600:hover,
+  :where(button, a).bg-green-700:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 32px -18px rgba(6, 78, 59, 0.75);
+  }
+
+  :where(button, a):active {
+    transform: translateY(0) scale(0.985);
+  }
+
+  /* Sidebar links glide toward the content on hover (RTL aware). */
+  :where(aside#sidebar) :where(a, button):hover {
+    transform: translateX(-4px);
+    background-color: rgba(13, 122, 95, 0.09);
+  }
+
+  /* Table rows gain a gold edge on hover. */
+  :where(tbody tr) {
+    position: relative;
+  }
+
+  :where(tbody tr:hover) {
+    box-shadow: inset 3px 0 0 0 var(--pulse-gold);
+  }
+
+  /* Inputs focus with a soft emerald halo. */
+  :where(input, select, textarea):focus {
+    box-shadow: 0 0 0 4px rgba(13, 122, 95, 0.14);
+  }
+
+  /* --- Light mode polish: warmer canvas, airier surfaces --- */
+  body:not(.dark body) {
+    background-color: #f7f5ee;
+  }
+
+  html:not(.dark) body {
+    background-image:
+      radial-gradient(58rem 30rem at 92% -12%, rgba(13, 122, 95, 0.13), transparent 70%),
+      radial-gradient(46rem 26rem at 4% -4%, rgba(201, 168, 76, 0.16), transparent 70%),
+      linear-gradient(180deg, #fbfaf5 0%, #f4f1e8 100%);
+  }
+
+  html:not(.dark) :where(.bg-white, .bg-light-card, .bg-light-surface) {
+    background-color: rgba(255, 255, 255, 0.92);
+    border-color: rgba(6, 78, 59, 0.1);
+    backdrop-filter: blur(6px);
+  }
+
+  html:not(.dark) :where(.bg-green-50) {
+    background-color: #e9f5ee;
+  }
+
+  html:not(.dark) :where(aside#sidebar) {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(6, 78, 59, 0.09);
+    box-shadow: 0 24px 60px -40px rgba(6, 78, 59, 0.5);
+  }
+
+  html:not(.dark) :where(header) {
+    background-color: rgba(251, 250, 245, 0.75);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+
+
+/* ===== 3) Dark mode fixes: white navbar links + white table data ===== */
+.dark nav a,
+.dark nav a span,
+.dark header nav a,
+.dark aside#sidebar a,
+.dark aside#sidebar button,
+.dark aside#sidebar a span,
+.dark aside#sidebar button span {
+  color: #ffffff !important;
+}
+
+.dark nav a:hover,
+.dark header nav a:hover,
+.dark aside#sidebar a:hover,
+.dark aside#sidebar button:hover {
+  color: #4ade80 !important;
+}
+
+.dark thead th {
+  color: #ffffff !important;
+}
+
+.dark tbody td,
+.dark tbody td :where(a, p, div, strong, small, b, td):not([class*="text-red"]):not([class*="text-amber"]):not([class*="text-sky"]):not([class*="text-green"]):not([class*="text-rose"]):not([class*="text-emerald"]):not([class*="text-blue"]):not([class*="text-pink"]),
+.dark tbody td span:not([class*="text-red"]):not([class*="text-amber"]):not([class*="text-sky"]):not([class*="text-green"]):not([class*="text-rose"]):not([class*="text-emerald"]):not([class*="text-blue"]):not([class*="text-pink"]):not([class*="bg-"]) {
+  color: #ffffff !important;
+}
+
+:where(td, th) time,
+.date-cell,
+[data-date] {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   تعديلات إضافية — وضوح الوضع الليلي وحجم الخط وحقول البحث
+========================================================= */
+
+.dark input,
+.dark select,
+.dark textarea {
+  color: #ffffff !important;
+}
+
+.dark select option,
+.dark optgroup {
+  color: #ffffff !important;
+  background-color: #101a17 !important;
+}
+
+/* لون تحديد موحّد (أخضر الموقع بدل الأزرق الافتراضي) عند اختيار عنصر من القوائم المنسدلة */
+select {
+  accent-color: var(--pulse-brand);
+}
+
+.dark select option:checked,
+.dark select option:hover,
+.dark select option:focus,
+.dark select option:active {
+  color: #ffffff !important;
+  background-color: var(--pulse-brand) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #cbd5e1 !important;
+}
+
+.dark input[type="date"],
+.dark input[type="time"] {
+  color-scheme: dark;
+}
+
+.dark .swal2-popup {
+  background: #101a17 !important;
+  color: #ffffff !important;
+}
+
+.dark .swal2-title,
+.dark .swal2-html-container {
+  color: #ffffff !important;
+}
+
+/* ألوان تنبيهات SweetAlert بما يتناسب مع ألوان الموقع (أخضر/ذهبي) بدل الأزرق الافتراضي بالوضع الليلي */
+/* :not([style*="background-color"]) عشان ما تلغي أي لون مخصص محدد أصلاً من الكود (مثل أحمر الحذف) */
+.dark .swal2-styled.swal2-confirm:not([style*="background-color"]) {
+  background: var(--pulse-brand) !important;
+  color: #ffffff !important;
+}
+
+.dark .swal2-styled.swal2-cancel:not([style*="background-color"]) {
+  background: #64748b !important;
+  color: #ffffff !important;
+}
+
+.dark .swal2-styled:focus {
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.45) !important;
+}
+
+.dark .swal2-icon.swal2-question {
+  border-color: var(--pulse-brand) !important;
+  color: var(--pulse-brand) !important;
+}
+
+.dark .swal2-icon.swal2-warning {
+  border-color: var(--pulse-gold) !important;
+  color: var(--pulse-gold) !important;
+}
+
+.dark .swal2-popup .swal2-actions .swal2-confirm:not([style*="background-color"]):hover {
+  background: var(--pulse-brand-deep) !important;
+}
+
+/* حجم خط أوضح للفقرات والنصوص الصغيرة */
+html {
+  font-size: 17px;
+}
+
+.text-xs {
+  font-size: 0.85rem !important;
+  line-height: 1.7 !important;
+}
+
+.text-sm {
+  font-size: 0.95rem !important;
+  line-height: 1.75 !important;
+}
+
+.text-\[10px\] {
+  font-size: 0.76rem !important;
+}
+
+.text-\[11px\] {
+  font-size: 0.82rem !important;
+}
+
+.text-\[13px\] {
+  font-size: 0.92rem !important;
+}
+
+p {
+  line-height: 1.9;
+}
+
+/* حقل بحث موحّد مع أيقونة بداخله */
+.search-field {
+  position: relative;
+}
+
+.search-field > i {
+  position: absolute;
+  inset-inline-start: auto;
+  right: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+  font-size: 0.85rem;
+}
+
+.search-field > input {
+  padding-right: 2.5rem !important;
+}
+
+/* ============================================
+   الوضع الليلي: نص كل الأزرار يكون أبيض
+   ============================================ */
+html.dark button,
+html.dark button *,
+html.dark [role="button"],
+html.dark [role="button"] *,
+html.dark a.btn,
+html.dark a.btn * {
+  color: #ffffff !important;
+}
+
+/* استثناء أزرار مكتبة التنبيهات لأنها مضبوطة أصلاً */
+html.dark .swal2-popup button,
+html.dark .swal2-popup button * {
+  color: #ffffff !important;
+}
